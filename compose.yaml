@@ -1,0 +1,36 @@
+# TheHodgesPodges on this computer: the site's own pages, with each hobby app under its own path.
+#
+#   docker compose up -d      then open http://127.0.0.1:8600
+#
+# The RC Crawler Build Lab (../rc-crawler-hobbyist) is a separate project with its own containers. This site
+# reaches it over that project's "edge" network, so start the app first (its network must exist):
+#   cd ..\rc-crawler-hobbyist; docker compose up -d
+# While the app is stopped, the site's own pages still open and /rc-crawlers/ says the planner is not running.
+#
+# Only 127.0.0.1 is published: nothing here is reachable from another computer.
+name: thehodgespodges
+
+services:
+  site:
+    image: nginx:1.30.6-alpine3.24
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${SITE_PORT:-8600}:8080"
+    volumes:
+      # Read-only. The server answers only for the site's own pages and its css, js and assets folders
+      # (deploy/nginx.conf); the repository's other files are never served.
+      - ./:/srv/site:ro
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    networks: [rc_crawlers]
+
+networks:
+  # The network of the RC Crawler Build Lab's web server (compose project "rc-crawler-build-lab").
+  rc_crawlers:
+    external: true
+    name: ${RC_CRAWLERS_NETWORK:-rc-crawler-build-lab_edge}

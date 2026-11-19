@@ -428,6 +428,9 @@ button.drawer.is-open {
 .promises dd { margin: 0.2rem 0 0; max-width: 52ch; color: var(--ink-soft); }
 
 /* Footer */
+.app-open { margin: 1rem 0 0; }
+.detail-note { color: var(--ink-soft); }
+
 .site-footer { border-top: 2px solid var(--ink); padding: 1.4rem 0; }
 .footer-row {
   display: flex;

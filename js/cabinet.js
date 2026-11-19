@@ -90,6 +90,7 @@
 
     var foot = el("p", "detail-foot");
     if (hobby.app && hobby.status === "live" && hobby.app.url) {
+      if (hobby.app.note) detailEl.appendChild(el("p", "detail-note", hobby.app.note));
       var link = el("a", "btn btn-primary", "Open " + hobby.app.name);
       link.href = hobby.app.url;
       foot.appendChild(link);

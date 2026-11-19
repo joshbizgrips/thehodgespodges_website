@@ -1,52 +1,68 @@
 # TheHodgesPodges
 
-The home base for build-and-upgrade planners across hobbies. Each hobby gets its own app; this site is where people find them. The first app is the **RC Crawler Build Lab** (`../rc-crawler-hobbyist`), which is still being built.
+The home base for build-and-upgrade planners across hobbies. Each hobby gets its own app; this site is where people find them. The first app is the **RC Crawler Build Lab** (`../rc-crawler-hobbyist`), which is open on this computer under `/rc-crawlers/`.
 
-For now the site is a plain local HTML site: no build step, no server code, no tracking.
+The site's own pages are plain HTML: no build step, no server code, no tracking. Nothing is online yet.
 
 ## Open it
 
-Double-clicking `index.html` works, but fonts and the hobby drawers behave best when served. From this folder:
+The site and the app are served together, at one address, by a small web server in Docker. Start the app first (its network must exist), then the site:
 
 ```powershell
-py -m http.server 8590 --bind 127.0.0.1
+cd ..\rc-crawler-hobbyist; docker compose up -d --no-deps --wait api web
 ```
 
-Then open <http://127.0.0.1:8590>.
+```powershell
+docker compose up -d
+```
+
+Then open <http://127.0.0.1:8600>. The home page is `/`, the planner is `/rc-crawlers/`, and the planner's API is `/api/`. Only this computer can reach it.
+
+- Editing a page needs no restart: the server reads the files in this folder. Editing `deploy/*.conf` needs `docker compose restart site`.
+- While the app is stopped, the site's own pages still open and `/rc-crawlers/` says the planner isn't running.
+- The server answers only for the top-level `.html` pages and the `css`, `js` and `assets` folders. Everything else in this folder (this file, `docs/`, `deploy/`, `.git`) is never served.
+- `py -m http.server` still shows the pages on their own, but the planner link doesn't work there.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole page: hero, parts cabinet of hobbies, apps, about |
+| `about.html` | Who runs the site, how a planner decides a fit, what is covered (draft, fill-ins highlighted) |
 | `privacy.html` | Privacy policy (draft, fill-ins highlighted) |
 | `terms.html` | Terms of service (draft, fill-ins highlighted) |
+| `affiliate-disclosure.html` | Affiliate disclosure (draft; says the site is in no program today) |
+| `app-unavailable.html` | Shown under `/rc-crawlers/` while the app is stopped |
 | `js/catalog.js` | **The list of hobbies and apps.** Edit this to add a hobby or launch an app |
 | `js/cabinet.js` | Draws a drawer per hobby and the "Next on the bench" list from the catalog |
 | `css/styles.css` | All styling (palette and type at the top) |
 | `assets/favicon.svg` | Hex-nut mark |
+| `compose.yaml`, `deploy/` | The web server: the site's pages, and the app under `/rc-crawlers/` |
+| `docs/AFFILIATE_READINESS.md` | What each affiliate program asks for and what is left before applying |
 
 ## Add a hobby
 
 Only RC crawlers is on the site for now. The other ranked hobbies (2026-11-17 opportunity ranking) are kept in `HODGES_UPCOMING` in `js/catalog.js`, which the site doesn't show. To put one on the site, move its entry into `HODGES_CATALOG`: it appears as a "Planned" drawer and in "Next on the bench", which stays hidden while nothing is planned. The cabinet grows a row by itself and always keeps at least one empty drawer.
 
-## When the RC Crawler Build Lab launches
+## The RC Crawler Build Lab on this site
 
-1. In `js/catalog.js`, set the `rc-crawlers` entry's `status` to `"live"` and `app.url` to the app's address. The drawer then shows **Open now** and a button to the app.
-2. In `index.html`, change the RC Crawler Build Lab card in the Apps section: the tag to `Open now` (class `tag-live`), and replace the "Not open to the public yet" line with a link to the app.
+The app stays its own project with its own containers. It is built to be served under `/rc-crawlers/` (its `compose.yaml` sets the path and the link back to this site), and this site's web server passes `/rc-crawlers/` and `/api/` on to it over the app's Docker network.
 
-The app itself stays its own project; this site only links to it.
+- In `js/catalog.js` the `rc-crawlers` entry is `"live"` with `app.url: "rc-crawlers/"`; the drawer shows **Open now** and a button to the app. The app card in `index.html` links to it as well.
+- The app shows one truck for now, the Axial SCX10 III Base Camp. Which truck it shows is the app's `CATALOG_FOCUS_VEHICLE` setting; the wording on `index.html`, `about.html` and in `js/catalog.js` names that truck and must be changed with it.
+- A second app gets its own path the same way: a block in `deploy/nginx.conf` and an entry in `js/catalog.js`.
 
-## Privacy policy and terms of service
+## About, privacy policy, terms of service and affiliate disclosure
 
-Both are drafts, not yet in effect, and not legal advice. Before anything goes public:
+All four are drafts, not yet in effect, and not legal advice. Before anything goes public:
 
 - Fill in every highlighted `fill-in` item: business name, state, contact email, hosting provider, how long logs and backups are kept, the effective date, the liability cap and the court location.
-- Have a lawyer review both pages.
+- Have a lawyer review the privacy policy, the terms and the affiliate disclosure.
+- The affiliate disclosure says the site is in no affiliate program, which is true today. Change it on the day a program approves the site, and never before.
 - Recheck them against what each app actually collects when it launches, and again before any affiliate links go live.
 - Google Fonts is disclosed in the privacy policy. Hosting the fonts on the site itself would remove that section.
 
 ## Later
 
-- **Hosting:** the site is static, so any static host works once it is ready to go public.
-- **Affiliate programs:** the business goal is several affiliate programs per hobby, after each hobby's app is built and usable by real hobbyists. Nothing on the site links to retailers yet.
+- **Hosting:** the site's own pages are static, but the planner needs its server and database, so a public home needs a host that can run both (or the pages on a static host and the app beside it). Nothing is online yet; going public is a separate decision.
+- **Affiliate programs:** being prepared; `docs/AFFILIATE_READINESS.md` lists what each program asks for and what is left. Nothing has been applied for, and nothing on the site links to retailers yet. Every program needs the site to be public first.
