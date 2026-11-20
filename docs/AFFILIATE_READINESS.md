@@ -18,11 +18,11 @@ Putting the site online is a separate decision that is yours to make (hosting, d
 | What reviewers look for | Status | Whose move |
 | --- | --- | --- |
 | Public address | Not yet: local only | You: choose hosting and a domain |
-| Original content | The planner itself: one truck (Axial SCX10 III Base Camp), 56 parts, each confirmed against the manufacturer's documents, 51 with a documented fit. Written pages are thin: home, about, three policy pages | Later: a few written guides would help, especially for Amazon |
+| Original content | The planner itself: one truck (Axial SCX10 III Base Camp), 56 parts, each confirmed against the manufacturer's documents, 51 with a documented fit; a parts guide and a budget planner in the app; two written guides on the site | More written guides would help, especially for Amazon |
 | About and contact | `about.html` drafted; owner name, state and contact email are fill-ins | You: fill in |
 | Privacy policy and terms | Drafts with fill-ins and a lawyer-review note; both already describe affiliate links | You: fill in, lawyer review |
 | Affiliate disclosure | `affiliate-disclosure.html` drafted. It says, truthfully, that the site is in no program today | Update it the day the first program approves |
-| Disclosure next to each link | Not built: the app shows no shop links yet | Next build step (see below) |
+| Disclosure next to each link | Built on 2026-11-20 and switched off: an affiliate link carries the words "Affiliate link" beside it, says which program it goes through, is marked sponsored, and a notice stands above the first one | Switch on after the first approval (see below) |
 | Product photos | 55 of the truck's 56 parts have the manufacturer's photo, kept for private use and **not cleared for publishing**. A public copy of the app hides them | You: get permission, or use the images a program licenses to its affiliates |
 | No brand name in the domain | "thehodgespodges" contains no manufacturer or shop name | Done |
 | Audience | General hobbyists; nothing directed at children under 13 | Done |
@@ -79,8 +79,8 @@ Because that clock starts when you apply, Amazon should be the **last** applicat
 
 **Build work that can be done now**
 
-- Shop links in the app ("Where to buy"), each with the words **Affiliate link** beside it, marked `rel="sponsored"`, and a plain notice above the first one. The app already keeps shops, exact product pages and dated prices per part; what is missing is each program's link format, which comes with approval.
-- A few written guides on the site (for example, how to read a fit result; what the SCX10 III's parts list covers).
+- Done 2026-11-20: shop links in the app can be affiliate links, each labelled, and are **off**. See "When a program approves the site" below.
+- Done 2026-11-20: two written guides on the site (how to read a fit result; what kind of crawling changes which parts). More can follow.
 
 **Before the site goes public (technical)**
 
@@ -88,6 +88,20 @@ Because that clock starts when you apply, Amazon should be the **last** applicat
 - Set `SHOW_UNCLEARED_PART_PHOTOS=false` until photos are cleared.
 - Sign-in attempt limits count by visitor address. Behind this site's web server every visitor currently looks like one address to the app; pass the visitor's address through before going public.
 - Accounts are by invitation code. Browsing the catalog needs no account, which is what a reviewer will see.
+
+## When a program approves the site
+
+Nothing below should be done before a program has actually approved the site. Until then every shop link is a plain link.
+
+1. **Record the shop and its product pages.** In the planner, Admin -> Prices lists the shops. **There is no form yet for adding a shop or a part's product page**: the planner accepts them only through its administrator interface for programs (the API), which is the next thing to build. A product page must be on the shop's own website.
+2. **Record the approval.** On the shop's card under "Shops and affiliate programs", enter the program's name, how it forms its links (a parameter added to the shop's own address, or an address of the program that carries the shop's address), the value exactly as the program supplied it, and the day it approved the site. The day cannot be in the future.
+3. **Name the program on the disclosure page.** Edit `affiliate-disclosure.html`: the "Programs we take part in" section lists the program, the date, and any sentence the program requires (Amazon requires its own sentence, and only once you are a member).
+4. **Switch affiliate links on.** Set `AFFILIATE_LINKS_ENABLED=true` in the planner's `.env` and restart its API. From then on that shop's links carry the program's code and the words "Affiliate link"; shops without a recorded program stay plain.
+5. **Look at a part page and a build's estimate** to see the label and the notice before telling anyone.
+
+To stop: set `AFFILIATE_LINKS_ENABLED=false`, or remove the program from the shop's card. Either makes the links plain again at once.
+
+What the planner guarantees either way: who pays never changes the order of shops, a price, a total or a fit result; FICTIONAL DEMO shops and parts never carry an affiliate link; a downloaded build file keeps the plain address.
 
 ## Sources
 
