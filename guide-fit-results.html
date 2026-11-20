@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to read a fit result: TheHodgesPodges guides</title>
+  <meta name="description" content="What the four fit results in the RC Crawler Build Lab mean, where they come from, and why “not verified” is not the same as “does not fit”.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="TheHodgesPodges home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" />
+          <circle cx="20" cy="20" r="7.5" />
+        </svg>
+        <span>TheHodgesPodges</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="index.html#hobbies">Hobbies</a></li>
+          <li><a href="index.html#apps">Apps</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="legal">
+    <div class="wrap legal-grid">
+      <header class="legal-head">
+        <p class="legal-dates"><a href="guides.html">Guides</a> · RC crawlers · Updated 20 November 2026</p>
+        <h1>How to read a fit result</h1>
+        <p>In a build in the <a href="rc-crawlers/">RC Crawler Build Lab</a>, a part the planner has evaluated carries one of four results. This page says what each one means, where it comes from, and what it does not promise.</p>
+      </header>
+
+      <nav class="legal-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#four">The four results</a></li>
+          <li><a href="#whole">A result belongs to a build</a></li>
+          <li><a href="#where">Where a result comes from</a></li>
+          <li><a href="#labels">Checked, verified, not confirmed</a></li>
+          <li><a href="#not">What a result is not</a></li>
+        </ol>
+      </nav>
+
+      <div class="legal-body">
+        <section id="four">
+          <h2>The four results</h2>
+          <dl class="legal-list">
+            <div>
+              <dt>Documented match for the checks evaluated</dt>
+              <dd>Every check that applies to this part on your build is backed by reviewed evidence. It is not a promise about checks no reviewed rule covers.</dd>
+            </div>
+            <div>
+              <dt>Additional component required</dt>
+              <dd>Reviewed evidence says the part works here only with another part, such as an adapter or a spacer. The planner offers the documented choices and adds nothing by itself.</dd>
+            </div>
+            <div>
+              <dt>Documented conflict</dt>
+              <dd>Reviewed evidence says this combination does not work: for example, a wheel and an axle whose documented hex sizes differ. You can still keep it in a draft, clearly marked.</dd>
+            </div>
+            <div>
+              <dt>Compatibility not verified</dt>
+              <dd>There is not enough reviewed information to say either way, often because a specification or an exact vehicle is missing. It means <strong>not documented</strong>. It does not mean the part will not fit, and it is never shown as a match.</dd>
+            </div>
+          </dl>
+          <p>Where no fitment rules apply at all, the planner says that nothing was evaluated. It does not guess.</p>
+        </section>
+
+        <section id="whole">
+          <h2>A result belongs to a build</h2>
+          <p>A part has no result on its own page. A result is worked out for a part on a particular build, with the planned changes applied, and it is worked out again each time the build changes. So the same part can have different results on two builds, and a result can change when you swap something next to it.</p>
+          <p>If you start from scratch, a check that needs a part you have not added yet cannot be evaluated.</p>
+        </section>
+
+        <section id="where">
+          <h2>Where a result comes from</h2>
+          <p>From reviewed evidence: a manufacturer's own document, or a recorded test by an expert the site has approved. The planner labels which kind supports a check:</p>
+          <ul>
+            <li><strong>Specifications compared.</strong> Documented values were compared: a wheel's hex size and an axle's, a tire's bead size and a wheel's, the cells of a battery and the cells a speed control accepts.</li>
+            <li><strong>Listed together by manufacturer.</strong> The manufacturer's parts list for one exact vehicle supports the check. It does not prove that the parts mount directly to each other.</li>
+            <li><strong>Reviewed stock list</strong> and <strong>Reviewed rule.</strong> Other documented support, such as a requirement a document states directly.</li>
+            <li><strong>Evidence incomplete</strong> or <strong>Evidence disputed.</strong> The check is unresolved, and the planner says so.</li>
+          </ul>
+          <p>A fact recorded with its evidence shows the document, the page and the words it was read from. If a value a check needs is missing, the planner does not estimate it, and that check stays not verified.</p>
+        </section>
+
+        <section id="labels">
+          <h2>Checked, verified, not confirmed</h2>
+          <ul>
+            <li><strong>Checked</strong> marks a step taken by the planner's automatic reviewer, an AI that reads the manufacturer's own document and takes the step only when the exact part or model number is there and the words can be quoted exactly. No person has checked it unless it also says verified.</li>
+            <li><strong>Verified</strong> is added when a reviewer has confirmed that step.</li>
+            <li><strong>Not confirmed</strong> marks a part that was added from an uploaded list and that no manufacturer document confirms yet.</li>
+          </ul>
+        </section>
+
+        <section id="not">
+          <h2>What a result is not</h2>
+          <ul>
+            <li>It is not a physical test, unless the evidence shown for a check is an approved expert's recorded test.</li>
+            <li>It is not a safety certification. Check the manufacturer's instructions for batteries, chargers and voltages before you run anything.</li>
+            <li>It is not a statement about quality, value or performance.</li>
+            <li>It is not buying advice. The planner's separate <a href="rc-crawlers/guide">parts guide</a> gives general advice by kind of driving and points to part categories to browse; every line of it names its source, and none of it claims a fit.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>TheHodgesPodges</p>
+      <ul class="footer-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="guides.html">Guides</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="affiliate-disclosure.html">Affiliate Disclosure</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

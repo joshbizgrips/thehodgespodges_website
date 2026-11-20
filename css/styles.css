@@ -429,6 +429,16 @@ button.drawer.is-open {
 
 /* Footer */
 .app-open { margin: 1rem 0 0; }
+.app-guides { margin: 0.8rem 0 0; font-size: 0.95rem; }
+.app-guides a { text-underline-offset: 3px; }
+
+/* Guides */
+.guide-group { margin: 2rem 0 0.8rem; font-size: var(--step-2); }
+.guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; max-width: 62ch; }
+.guide-list li { padding-left: 0.9rem; border-left: 4px solid var(--machine); }
+.guide-list h3 { font-size: var(--step-1); margin-bottom: 0.3rem; }
+.guide-list a { text-underline-offset: 3px; }
+.guide-list p { margin: 0; }
 .detail-note { color: var(--ink-soft); }
 
 .site-footer { border-top: 2px solid var(--ink); padding: 1.4rem 0; }
