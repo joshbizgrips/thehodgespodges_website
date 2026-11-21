@@ -2,7 +2,7 @@
   TheHodgesPodges catalog: the one place to add a hobby or an app.
 
   Each hobby is one drawer in the parts cabinet on the home page, shown in
-  the order listed here. RC crawlers comes first (its app is open);
+  the order listed here. Surface RC comes first (its app is open);
   the rest follow the owner's opportunity ranking of 2026-11-17.
 
     id        short slug, used in the page address (#hobby-<id>)
@@ -15,13 +15,13 @@
     examples  a few real things people build or upgrade in this hobby
     app       optional: { name, url, note } once there is an app for it
 
-  The RC Crawler Build Lab is "live" with app.url set to its path on this
+  The Surface RC Build Lab is "live" with app.url set to its path on this
   site. The drawer, the detail card and the "Next on the bench" list all
   update from this file.
 
   Only HODGES_CATALOG is shown on the site. HODGES_UPCOMING, further down,
   holds the other ranked hobbies, taken off the site on 2026-11-17 until
-  the RC crawler app is ready. To show one again, move its entry into
+  the surface RC app is ready. To show one again, move its entry into
   HODGES_CATALOG; it appears as a "Planned" drawer and in "Next on the bench".
 
   Affiliate programs are being prepared (docs/AFFILIATE_READINESS.md).
@@ -32,17 +32,17 @@
 window.HODGES_CATALOG = [
   {
     id: "rc-crawlers",
-    name: "RC crawlers",
-    label: "RC crawlers",
+    name: "Surface RC",
+    label: "Surface RC",
     status: "live",
     summary:
       "Plan upgrades for the exact truck you own, or design one from an empty chassis, and see which parts are documented to fit before you buy them.",
     examples: ["Axles and gearing", "Tires and wheels", "Servos and electronics", "Bodies and interiors"],
     app: {
-      name: "RC Crawler Build Lab",
+      name: "Surface RC Build Lab",
       // A path on this site: the app is served under /rc-crawlers/ (see compose.yaml).
       url: "rc-crawlers/",
-      note: "It covers one truck so far: the Axial SCX10 III Base Camp."
+      note: "It covers two trucks so far: the Axial SCX10 III Base Camp and the ARRMA Granite 4X4 3S BLX."
     }
   }
 ];

@@ -18,7 +18,7 @@ Putting the site online is a separate decision that is yours to make (hosting, d
 | What reviewers look for | Status | Whose move |
 | --- | --- | --- |
 | Public address | Not yet: local only | You: choose hosting and a domain |
-| Original content | The planner itself: one truck (Axial SCX10 III Base Camp), 56 parts, each confirmed against the manufacturer's documents, 51 with a documented fit; a parts guide and a budget planner in the app; two written guides on the site | More written guides would help, especially for Amazon |
+| Original content | The planner itself: two trucks (Axial SCX10 III Base Camp, 56 parts; ARRMA Granite 4X4 3S BLX, 16 parts), each part named in the manufacturer's documents for its truck; a crawler parts guide and a crawler budget planner in the app; two written guides on the site | More written guides would help, especially for Amazon |
 | About and contact | `about.html` drafted; owner name, state and contact email are fill-ins | You: fill in |
 | Privacy policy and terms | Drafts with fill-ins and a lawyer-review note; both already describe affiliate links | You: fill in, lawyer review |
 | Affiliate disclosure | `affiliate-disclosure.html` drafted. It says, truthfully, that the site is in no program today | Update it the day the first program approves |

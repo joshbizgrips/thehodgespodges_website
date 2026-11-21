@@ -1,6 +1,6 @@
 # TheHodgesPodges
 
-The home base for build-and-upgrade planners across hobbies. Each hobby gets its own app; this site is where people find them. The first app is the **RC Crawler Build Lab** (`../rc-crawler-hobbyist`), which is open on this computer under `/rc-crawlers/`.
+The home base for build-and-upgrade planners across hobbies. Each hobby gets its own app; this site is where people find them. The first app is the **Surface RC Build Lab** (`../rc-crawler-hobbyist`; until 2026-11 it was the RC Crawler Build Lab), which is open on this computer under `/rc-crawlers/`.
 
 The site's own pages are plain HTML: no build step, no server code, no tracking. Nothing is online yet.
 
@@ -42,9 +42,9 @@ Then open <http://127.0.0.1:8600>. The home page is `/`, the planner is `/rc-cra
 
 ## Add a hobby
 
-Only RC crawlers is on the site for now. The other ranked hobbies (2026-11-17 opportunity ranking) are kept in `HODGES_UPCOMING` in `js/catalog.js`, which the site doesn't show. To put one on the site, move its entry into `HODGES_CATALOG`: it appears as a "Planned" drawer and in "Next on the bench", which stays hidden while nothing is planned. The cabinet grows a row by itself and always keeps at least one empty drawer.
+Only surface RC is on the site for now. The other ranked hobbies (2026-11-17 opportunity ranking) are kept in `HODGES_UPCOMING` in `js/catalog.js`, which the site doesn't show. To put one on the site, move its entry into `HODGES_CATALOG`: it appears as a "Planned" drawer and in "Next on the bench", which stays hidden while nothing is planned. The cabinet grows a row by itself and always keeps at least one empty drawer.
 
-## The RC Crawler Build Lab on this site
+## The Surface RC Build Lab on this site
 
 The app stays its own project with its own containers. It is built to be served under `/rc-crawlers/` (its `compose.yaml` sets the path and the link back to this site), and this site's web server passes `/rc-crawlers/` and `/api/` on to it over the app's Docker network.
 
