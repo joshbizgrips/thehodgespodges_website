@@ -81,6 +81,7 @@ Because that clock starts when you apply, Amazon should be the **last** applicat
 
 - Done 2026-11-20: shop links in the app can be affiliate links, each labelled, and are **off**. See "When a program approves the site" below.
 - Done 2026-11-20: two written guides on the site (how to read a fit result; what kind of crawling changes which parts). More can follow.
+- Done 2026-11-20: forms in the planner for adding a shop and a part's product page. No shop and no product page has been recorded; which shops to list is yours to enter.
 
 **Before the site goes public (technical)**
 
@@ -93,7 +94,7 @@ Because that clock starts when you apply, Amazon should be the **last** applicat
 
 Nothing below should be done before a program has actually approved the site. Until then every shop link is a plain link.
 
-1. **Record the shop and its product pages.** In the planner, Admin -> Prices lists the shops. **There is no form yet for adding a shop or a part's product page**: the planner accepts them only through its administrator interface for programs (the API), which is the next thing to build. A product page must be on the shop's own website.
+1. **Record the shop and its product pages.** In the planner, Admin -> Prices has a form for each (built 2026-11-20): **Add a shop** takes the shop's name and https website, and **Add a product page** takes the shop, the part, the address of the shop's own page for exactly that part, and how many are in one pack. A product page must be on the shop's own website. The forms record no price: the page shows as a plain link that reads "Price unavailable". A shop added by mistake can be hidden, and a product page disabled; nothing is deleted.
 2. **Record the approval.** On the shop's card under "Shops and affiliate programs", enter the program's name, how it forms its links (a parameter added to the shop's own address, or an address of the program that carries the shop's address), the value exactly as the program supplied it, and the day it approved the site. The day cannot be in the future.
 3. **Name the program on the disclosure page.** Edit `affiliate-disclosure.html`: the "Programs we take part in" section lists the program, the date, and any sentence the program requires (Amazon requires its own sentence, and only once you are a member).
 4. **Switch affiliate links on.** Set `AFFILIATE_LINKS_ENABLED=true` in the planner's `.env` and restart its API. From then on that shop's links carry the program's code and the words "Affiliate link"; shops without a recorded program stay plain.
