@@ -6,6 +6,10 @@
       "destination": "/app-not-online.html"
     },
     {
+      "source": "/rc-crawlers/",
+      "destination": "/app-not-online.html"
+    },
+    {
       "source": "/rc-crawlers/:path*",
       "destination": "/app-not-online.html"
     },
