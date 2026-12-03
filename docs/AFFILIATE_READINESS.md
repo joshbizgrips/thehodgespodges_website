@@ -1,6 +1,8 @@
 # Affiliate program readiness
 
-Status on 2026-11-18, updated 2026-12-03 (the site is live and renamed). Nothing has been applied for, no account has been created, and nothing on the site is an affiliate link. This page records what each program asks for, where the site stands, and what is left, so the applications can be made in one sitting when the site is public.
+**2026-12-03: the owner joined Amazon Associates (US); tracking ID `hodgespodgesh-20`.** The required sentence is at the foot of every page of the site and the planner, and the disclosure, privacy and terms pages say the site takes part. The 180-day window for three qualifying sales started that day. No other program has been applied for.
+
+Status on 2026-11-18, updated 2026-12-03 (the site is live and renamed). Before Amazon, nothing had been applied for, no account has been created, and nothing on the site is an affiliate link. This page records what each program asks for, where the site stands, and what is left, so the applications can be made in one sitting when the site is public.
 
 How the program facts were gathered: each program's own page was opened once on 2026-11-18. Where a page refused automated reading it was not retried or worked around; those are marked **not read** and need you to open them in your own browser. A fact taken from a search result instead of the page itself is marked **(search result)** and should be confirmed on the page before you rely on it.
 
@@ -98,6 +100,17 @@ Checked again on 2026-12-03 (search results only, several sources agreeing; conf
 - Done 2026-11-20: forms in the planner for adding a shop and a part's product page. No shop and no product page has been recorded; which shops to list is yours to enter.
 
 **Before the site goes public (technical)**: done 2026-12-03 (HTTPS, COOKIE_SECURE, photos hidden, the visitor's address passed through, accounts by invitation; see the planner's PROGRESS log, M8b).
+
+
+### Amazon in the planner: what is left (the owner's)
+
+1. Sign in to the live planner (https://hodgespodgeshobbies.com/rc-crawlers/) and open **Admin -> Prices**.
+2. **Add a shop**: name `Amazon`, website `https://www.amazon.com`.
+3. On its card, **record the program**: name `Amazon Associates`, links formed by **parameter**, value `tag=hodgespodgesh-20`, approved on `2026-12-03`.
+4. **Add a product page** for each catalog part Amazon sells as exactly that part (same manufacturer part number and pack): the address of Amazon's page for it. Never a lookalike or a "compatible with" listing; the planner records no price from Amazon.
+5. Switch links on: on Render, service `surface-rc-build-lab` -> Environment, set `AFFILIATE_LINKS_ENABLED=true` and let it redeploy. Then look at a part page: the Amazon link should read "Affiliate link" and the notice should stand above it.
+
+The hosted planner and the copy on this computer are separate databases since 2026-12-03: record shops and product pages on the live planner.
 
 ## When a program approves the site
 
