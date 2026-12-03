@@ -1,4 +1,4 @@
-# TheHodgesPodges on this computer: the site's own pages, with each hobby app under its own path.
+# HodgesPodgesHobbies on this computer: the site's own pages, with each hobby app under its own path.
 #
 #   docker compose up -d      then open http://127.0.0.1:8600
 #
