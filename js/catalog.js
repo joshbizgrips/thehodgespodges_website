@@ -1,5 +1,5 @@
 /*
-  TheHodgesPodges catalog: the one place to add a hobby or an app.
+  HodgesPodgesHobbies catalog: the one place to add a hobby or an app.
 
   Each hobby is one drawer in the parts cabinet on the home page, shown in
   the order listed here. Surface RC comes first (its app is open);

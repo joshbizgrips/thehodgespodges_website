@@ -1,4 +1,4 @@
-# TheHodgesPodges
+# HodgesPodgesHobbies
 
 The home base for build-and-upgrade planners across hobbies. Each hobby gets its own app; this site is where people find them. The first app is the **Surface RC Build Lab** (`../rc-crawler-hobbyist`; until 2026-11 it was the RC Crawler Build Lab), which is open on this computer under `/rc-crawlers/`.
 
