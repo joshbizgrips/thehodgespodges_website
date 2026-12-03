@@ -69,7 +69,9 @@ All four are drafts, not yet in effect, and not legal advice. Before anything go
 
 ## On Vercel
 
-The site is also set up as a Vercel project (team HodgesPodges) linked to this GitHub repository.
+The site is live at https://hodgespodgeshobbies.com (www redirects there; also thehodgespodges.vercel.app).
+It is the Vercel project `thehodgespodges` (team HodgesPodges), linked to GitHub joshbizgrips/thehodgespodges_website:
+every push to `main` goes live.
 `vercel.json` sets the same security headers as `deploy/site-headers.conf`, and sends `/rc-crawlers/`
 and `/api/` to `app-not-online.html`, because the planner runs only on this computer for now.
 `.vercelignore` keeps the notes, the local server files and this README off Vercel.
