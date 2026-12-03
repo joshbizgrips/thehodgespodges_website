@@ -72,6 +72,10 @@ All four are drafts, not yet in effect, and not legal advice. Before anything go
 The site is live at https://hodgespodgeshobbies.com (www redirects there; also thehodgespodges.vercel.app).
 It is the Vercel project `thehodgespodges` (team HodgesPodges), linked to GitHub joshbizgrips/thehodgespodges_website:
 every push to `main` goes live.
-`vercel.json` sets the same security headers as `deploy/site-headers.conf`, and sends `/rc-crawlers/`
-and `/api/` to `app-not-online.html`, because the planner runs only on this computer for now.
+Since 2026-12-03 the Surface RC Build Lab is live under `/rc-crawlers/`: `rc-crawlers/` holds its built
+screens (made with VITE_BASE_PATH=/rc-crawlers/ from the app repository), and `vercel.json` sends `/api/` to
+the app's server on Render with the `x-origin-secret` header from the Vercel secret `PROXY_SECRET` (it must
+match PROXY_SECRET on Render). The app's pages get the app's stricter security headers, the site's pages
+keep `deploy/site-headers.conf`'s. To take the app offline, route `/rc-crawlers/` and `/api/` back to
+`app-not-online.html`.
 `.vercelignore` keeps the notes, the local server files and this README off Vercel.
