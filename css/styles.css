@@ -167,6 +167,10 @@ a { color: inherit; }
   margin-bottom: 1.4rem;
   hyphens: manual;
 }
+/* One word per line: the name never runs into the cabinet beside it. */
+.wordmark span {
+  display: block;
+}
 .lede {
   font-size: var(--step-1);
   line-height: 1.45;
