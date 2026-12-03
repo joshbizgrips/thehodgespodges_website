@@ -1,0 +1,6 @@
+# Vercel serves only the site's own pages (the same set deploy/nginx.conf serves locally).
+.scratch
+docs
+deploy
+compose.yaml
+README.md

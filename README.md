@@ -66,3 +66,10 @@ All four are drafts, not yet in effect, and not legal advice. Before anything go
 
 - **Hosting:** the site's own pages are static, but the planner needs its server and database, so a public home needs a host that can run both (or the pages on a static host and the app beside it). Nothing is online yet; going public is a separate decision.
 - **Affiliate programs:** being prepared; `docs/AFFILIATE_READINESS.md` lists what each program asks for and what is left. Nothing has been applied for, and nothing on the site links to retailers yet. Every program needs the site to be public first.
+
+## On Vercel
+
+The site is also set up as a Vercel project (team HodgesPodges) linked to this GitHub repository.
+`vercel.json` sets the same security headers as `deploy/site-headers.conf`, and sends `/rc-crawlers/`
+and `/api/` to `app-not-online.html`, because the planner runs only on this computer for now.
+`.vercelignore` keeps the notes, the local server files and this README off Vercel.
