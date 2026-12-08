@@ -37,9 +37,9 @@
   <main id="main" class="legal">
     <div class="wrap legal-grid">
       <header class="legal-head">
-        <p class="legal-dates"><a href="guides.html">Guides</a> · Surface RC · Updated 21 November 2026</p>
+        <p class="legal-dates"><a href="guides.html">Guides</a> · Surface RC · Updated 8 December 2026</p>
         <h1>How to read a fit result</h1>
-        <p>In a build in the <a href="rc-crawlers/">Surface RC Build Lab</a>, a part the planner has evaluated carries one of four results. This page says what each one means, where it comes from, and what it does not promise.</p>
+        <p>In a build in the <a href="rc-crawlers/">Surface RC Build Lab</a> (the RC Lab for short), a part the planner has evaluated carries one of four labels. Each label is a symbol and words, so it never depends on color. This page says what each one means, where it comes from, and what it does not promise.</p>
       </header>
 
       <nav class="legal-toc" aria-labelledby="toc-title">
@@ -48,7 +48,7 @@
           <li><a href="#four">The four results</a></li>
           <li><a href="#whole">A result belongs to a build</a></li>
           <li><a href="#where">Where a result comes from</a></li>
-          <li><a href="#labels">Checked, verified, not confirmed</a></li>
+          <li><a href="#labels">Review labels: AI checked, Human reviewed, Part details unconfirmed</a></li>
           <li><a href="#not">What a result is not</a></li>
         </ol>
       </nav>
@@ -58,20 +58,20 @@
           <h2>The four results</h2>
           <dl class="legal-list">
             <div>
-              <dt>Documented match for the checks evaluated</dt>
-              <dd>Every check that applies to this part on your build is backed by reviewed evidence. It is not a promise about checks no reviewed rule covers.</dd>
+              <dt>Documented match</dt>
+              <dd>Evidence supports the checks completed for this build. Every check that was done for this part is backed by reviewed evidence. It is not a promise about checks no reviewed rule covers.</dd>
             </div>
             <div>
-              <dt>Additional component required</dt>
-              <dd>Reviewed evidence says the part works here only with another part, such as an adapter or a spacer. The planner offers the documented choices and adds nothing by itself.</dd>
+              <dt>Needs another part</dt>
+              <dd>Reviewed evidence says the part works here only with another part, such as an adapter or a spacer. The planner names the part that is needed, offers the documented choices and adds nothing by itself.</dd>
             </div>
             <div>
-              <dt>Documented conflict</dt>
+              <dt>Not compatible</dt>
               <dd>Reviewed evidence says this combination does not work: for example, a wheel and an axle whose documented hex sizes differ. You can still keep it in a draft, clearly marked.</dd>
             </div>
             <div>
-              <dt>Compatibility not verified</dt>
-              <dd>There is not enough reviewed information to say either way, often because a specification or an exact vehicle is missing. It means <strong>not documented</strong>. It does not mean the part will not fit, and it is never shown as a match.</dd>
+              <dt>Not verified</dt>
+              <dd>There isn't enough information to confirm compatibility, often because a specification or an exact vehicle is missing. It means <strong>not documented</strong>. It does not mean the part will not fit, and it is never shown as a match.</dd>
             </div>
           </dl>
           <p>Where no fitment rules apply at all, the planner says that nothing was evaluated. It does not guess.</p>
@@ -92,15 +92,16 @@
             <li><strong>Reviewed stock list</strong> and <strong>Reviewed rule.</strong> Other documented support, such as a requirement a document states directly.</li>
             <li><strong>Evidence incomplete</strong> or <strong>Evidence disputed.</strong> The check is unresolved, and the planner says so.</li>
           </ul>
-          <p>A fact recorded with its evidence shows the document, the page and the words it was read from. If a value a check needs is missing, the planner does not estimate it, and that check stays not verified.</p>
+          <p>Being in the catalog, on a parts list or for sale at a shop is not by itself a compatibility claim. A fact recorded with its evidence shows the document, the page and the words it was read from. If a value a check needs is missing, the planner does not estimate it, and that check stays not verified.</p>
         </section>
 
         <section id="labels">
-          <h2>Checked, verified, not confirmed</h2>
+          <h2>Review labels: AI checked, Human reviewed, Part details unconfirmed</h2>
+          <p>These say who reviewed a record. They are separate from the four compatibility labels and never change one.</p>
           <ul>
-            <li><strong>Checked</strong> marks a step taken by the planner's automatic reviewer, an AI that reads the manufacturer's own document and takes the step only when the exact part or model number is there and the words can be quoted exactly. No person has checked it unless it also says verified.</li>
-            <li><strong>Verified</strong> is added when a reviewer has confirmed that step.</li>
-            <li><strong>Not confirmed</strong> marks a part that was added from an uploaded list and that no manufacturer document confirms yet.</li>
+            <li><strong>AI checked</strong> marks a step taken by the planner's automatic reviewer, an AI that reads the manufacturer's own document and takes the step only when the exact part or model number is there and the words can be quoted exactly. No person has checked it unless it also says Human reviewed.</li>
+            <li><strong>Human reviewed</strong> is added when a reviewer has confirmed that step.</li>
+            <li><strong>Part details unconfirmed</strong> marks a part that was added from an uploaded list and that no manufacturer document confirms yet.</li>
           </ul>
         </section>
 

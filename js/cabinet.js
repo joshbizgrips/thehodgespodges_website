@@ -47,7 +47,7 @@
         var empty = el("div", "drawer drawer-empty");
         empty.setAttribute("aria-hidden", "true");
         var emptyCard = el("span", "drawer-label");
-        emptyCard.appendChild(el("span", "drawer-label-text", ""));
+        emptyCard.appendChild(el("span", "drawer-label-text", "Later"));
         empty.appendChild(emptyCard);
         empty.appendChild(el("span", "drawer-pull"));
         li.appendChild(empty);
@@ -67,7 +67,7 @@
   function renderDetail(hobby) {
     detailEl.textContent = "";
     if (!hobby) {
-      var hint = el("p", "detail-empty", "Pull out a drawer above to see what that hobby's planner will help with.");
+      var hint = el("p", "detail-empty", "Pull out the Surface RC drawer above to see what you can plan.");
       detailEl.appendChild(hint);
       return;
     }
@@ -91,7 +91,7 @@
     var foot = el("p", "detail-foot");
     if (hobby.app && hobby.status === "live" && hobby.app.url) {
       if (hobby.app.note) detailEl.appendChild(el("p", "detail-note", hobby.app.note));
-      var link = el("a", "btn btn-primary", "Open " + hobby.app.name);
+      var link = el("a", "btn btn-primary", hobby.app.shortName ? "Explore the " + hobby.app.shortName : "Open " + hobby.app.name);
       link.href = hobby.app.url;
       foot.appendChild(link);
     } else if (hobby.app) {

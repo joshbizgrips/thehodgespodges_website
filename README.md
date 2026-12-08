@@ -49,7 +49,7 @@ Only surface RC is on the site for now. The other ranked hobbies (2026-11-17 opp
 The app stays its own project with its own containers. It is built to be served under `/rc-crawlers/` (its `compose.yaml` sets the path and the link back to this site), and this site's web server passes `/rc-crawlers/` and `/api/` on to it over the app's Docker network.
 
 - In `js/catalog.js` the `rc-crawlers` entry is `"live"` with `app.url: "rc-crawlers/"`; the drawer shows **Open now** and a button to the app. The app card in `index.html` links to it as well.
-- The app shows one truck for now, the Axial SCX10 III Base Camp. Which truck it shows is the app's `CATALOG_FOCUS_VEHICLE` setting; the wording on `index.html`, `about.html` and in `js/catalog.js` names that truck and must be changed with it.
+- The app shows two trucks for now, the Axial SCX10 III Base Camp and the ARRMA Granite 4X4 3S BLX. Which trucks it shows is the app's `CATALOG_FOCUS_VEHICLE` setting; the wording on `index.html`, `about.html` and in `js/catalog.js` names those trucks and must be changed with it.
 - A second app gets its own path the same way: a block in `deploy/nginx.conf` and an entry in `js/catalog.js`.
 
 ## About, privacy policy, terms of service and affiliate disclosure

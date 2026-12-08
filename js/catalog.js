@@ -36,13 +36,14 @@ window.HODGES_CATALOG = [
     label: "Surface RC",
     status: "live",
     summary:
-      "Plan upgrades for the exact truck you own, or design one from an empty chassis, and see which parts are documented to fit before you buy them.",
+      "RC cars and trucks. Look up parts for your truck and plan what to upgrade next.",
     examples: ["Axles and gearing", "Tires and wheels", "Servos and electronics", "Bodies and interiors"],
     app: {
       name: "Surface RC Build Lab",
       // A path on this site: the app is served under /rc-crawlers/ (see compose.yaml).
       url: "rc-crawlers/",
-      note: "It covers two trucks so far: the Axial SCX10 III Base Camp and the ARRMA Granite 4X4 3S BLX."
+      // Short name for buttons; the full name stays in app.name.
+      shortName: "RC Lab"
     }
   }
 ];
